@@ -6,21 +6,20 @@
 </picture>
 
 <p>
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent%20Skills-d97757?style=flat-square" alt="Agent Skills format"></a>
-  <a href="skills"><img src="https://img.shields.io/github/directory-file-count/MarvinJWendt/skills/skills?type=dir&label=skills&style=flat-square&color=e8a87c" alt="Skill count"></a>
-  <a href="https://github.com/MarvinJWendt/skills/commits/main"><img src="https://img.shields.io/github/last-commit/MarvinJWendt/skills?style=flat-square&label=updated&color=59636e" alt="Last commit"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/MarvinJWendt/skills?style=flat-square&color=59636e" alt="License"></a>
+  <a href="skills"><img src="https://img.shields.io/github/directory-file-count/MarvinJWendt/skills/skills?type=dir&label=skills&style=flat-square&labelColor=30363d&color=d97757" alt="Skill count"></a>
+  <a href="https://github.com/MarvinJWendt/skills/commits/main"><img src="https://img.shields.io/github/last-commit/MarvinJWendt/skills?style=flat-square&label=updated&labelColor=30363d&color=d97757" alt="Last commit"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/MarvinJWendt/skills?style=flat-square&labelColor=30363d&color=d97757" alt="License"></a>
 </p>
 
 <p>
-  <b>Claude Code</b> &nbsp;·&nbsp; <b>Codex</b> &nbsp;·&nbsp; <b>Cursor</b> &nbsp;·&nbsp; <b>Gemini CLI</b> &nbsp;·&nbsp; <b>OpenCode</b> &nbsp;·&nbsp; any agent that reads <code>SKILL.md</code>
+  <a href="#install"><b>Install</b></a>
+  &nbsp;·&nbsp;
+  <a href="#skills"><b>Skills</b></a>
+  &nbsp;·&nbsp;
+  <a href="#license"><b>License</b></a>
 </p>
 
-<p>
-  <a href="#install">Install</a> &nbsp;|&nbsp;
-  <a href="#skills">Skills</a> &nbsp;|&nbsp;
-  <a href="#license">License</a>
-</p>
+<sub>Works with <b>Claude Code</b>, <b>Codex</b>, <b>Cursor</b>, <b>Gemini CLI</b>, <b>OpenCode</b> and any agent that reads <code>SKILL.md</code></sub>
 
 </div>
 
@@ -57,7 +56,7 @@ npx skills add marvinjwendt/skills -s unslop -g
 
 ## Skills
 
-Each skill is one folder under [`skills/`](skills). The command below a skill installs that one for every project, together with the skills it requires.
+Each skill is one folder under [`skills/`](skills). Below the table, every skill has a command that installs it for every project, together with the skills it requires.
 
 <!-- skills:start -->
 [commit](#commit) · [finish](#finish) · [full](#full) · [grill-me](#grill-me) · [handoff](#handoff) · [investigate](#investigate) · [pull](#pull) · [push](#push) · [quick-html](#quick-html) · [report-issue](#report-issue) · [set-up-agents](#set-up-agents) · [set-up-agents-md](#set-up-agents-md) · [set-up-skills](#set-up-skills) · [shutdown](#shutdown) · [technical-writing](#technical-writing) · [unslop](#unslop) · [what](#what) · [writing-comments](#writing-comments)
