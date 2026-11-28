@@ -60,7 +60,7 @@ npx skills add marvinjwendt/skills -s unslop -g
 Each skill is one folder under [`skills/`](skills). The command below a skill installs that one for every project, together with the skills it requires.
 
 <!-- skills:start -->
-[commit](#commit) · [finish](#finish) · [full](#full) · [grill-me](#grill-me) · [handoff](#handoff) · [how](#how) · [investigate](#investigate) · [orchestrate](#orchestrate) · [pull](#pull) · [push](#push) · [quick-html](#quick-html) · [report-issue](#report-issue) · [set-up-agents](#set-up-agents) · [set-up-agents-md](#set-up-agents-md) · [set-up-skills](#set-up-skills) · [shutdown](#shutdown) · [technical-writing](#technical-writing) · [unslop](#unslop) · [what](#what) · [writing-comments](#writing-comments)
+[commit](#commit) · [finish](#finish) · [full](#full) · [grill-me](#grill-me) · [handoff](#handoff) · [investigate](#investigate) · [pull](#pull) · [push](#push) · [quick-html](#quick-html) · [report-issue](#report-issue) · [set-up-agents](#set-up-agents) · [set-up-agents-md](#set-up-agents-md) · [set-up-skills](#set-up-skills) · [shutdown](#shutdown) · [technical-writing](#technical-writing) · [unslop](#unslop) · [what](#what) · [writing-comments](#writing-comments)
 
 ### commit
 
@@ -116,16 +116,6 @@ Write a handoff document that summarises the current conversation, so a fresh ag
 npx skills add marvinjwendt/skills -s handoff -g
 ```
 
-### how
-
-<sub>[`skills/how/SKILL.md`](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/how/SKILL.md)</sub>
-
-Use for "how does X work", code walkthroughs before changing something, and placement / ownership / layering questions ("where should this live", "which package owns this", "is this the right layer"). Explains subsystem architecture, runtime flow, onboarding mental models.
-
-```sh
-npx skills add marvinjwendt/skills -s how -g
-```
-
 ### investigate
 
 <sub>[`skills/investigate/SKILL.md`](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/investigate/SKILL.md)</sub>
@@ -136,16 +126,6 @@ Requires [unslop](#unslop).
 
 ```sh
 npx skills add marvinjwendt/skills -s investigate unslop -g
-```
-
-### orchestrate
-
-<sub>[`skills/orchestrate/SKILL.md`](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/orchestrate/SKILL.md)</sub>
-
-Act as team lead for a batch of parallel tasks, delegate each to a named subagent, then integrate their work and report back.
-
-```sh
-npx skills add marvinjwendt/skills -s orchestrate -g
 ```
 
 ### pull
