@@ -66,7 +66,7 @@ npx skills add marvinjwendt/skills -s unslop -g
 Each skill is one folder under [`skills/`](skills). Below the table, every skill has a command that installs it for every project, together with the skills it requires.
 
 <!-- skills:start -->
-| Skill | What it does |
+| 18 skills | What it does |
 | --- | --- |
 | [commit](#commit) | Commit the current changes with a message written in the repo's own style. |
 | [finish](#finish) | Carry the work to the end while the user is AFK: decide every open question yourself, verify, and leave a report with a decision log. |
