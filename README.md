@@ -60,7 +60,7 @@ npx skills add marvinjwendt/skills -s unslop -g
 Each skill is one folder under [`skills/`](skills). The command below a skill installs that one for every project, together with the skills it requires.
 
 <!-- skills:start -->
-[commit](#commit) · [finish](#finish) · [full](#full) · [grill-me](#grill-me) · [handoff](#handoff) · [how](#how) · [investigate](#investigate) · [orchestrate](#orchestrate) · [pull](#pull) · [push](#push) · [quick-html](#quick-html) · [set-up-agents](#set-up-agents) · [set-up-agents-md](#set-up-agents-md) · [set-up-skills](#set-up-skills) · [shutdown](#shutdown) · [technical-writing](#technical-writing) · [unslop](#unslop) · [what](#what) · [writing-comments](#writing-comments)
+[commit](#commit) · [finish](#finish) · [full](#full) · [grill-me](#grill-me) · [handoff](#handoff) · [how](#how) · [investigate](#investigate) · [orchestrate](#orchestrate) · [pull](#pull) · [push](#push) · [quick-html](#quick-html) · [report-issue](#report-issue) · [set-up-agents](#set-up-agents) · [set-up-agents-md](#set-up-agents-md) · [set-up-skills](#set-up-skills) · [shutdown](#shutdown) · [technical-writing](#technical-writing) · [unslop](#unslop) · [what](#what) · [writing-comments](#writing-comments)
 
 ### commit
 
@@ -180,6 +180,18 @@ Requires [unslop](#unslop) and [technical-writing](#technical-writing).
 
 ```sh
 npx skills add marvinjwendt/skills -s quick-html unslop technical-writing -g
+```
+
+### report-issue
+
+<sub>[`skills/report-issue/SKILL.md`](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/report-issue/SKILL.md)</sub>
+
+Report a bug in an external dependency (a library, CLI, framework, or tool someone else maintains) to its issue tracker: reproduce it on the latest release, follow the project's issue template and contributing rules, redact private data, and hand the user a link that opens the issue pre-filled. Use when the user found a bug in a third-party project and wants to report it, asks to draft or file an upstream issue, or asks whether a bug is worth reporting.
+
+Requires [technical-writing](#technical-writing), and through it [unslop](#unslop).
+
+```sh
+npx skills add marvinjwendt/skills -s report-issue technical-writing unslop -g
 ```
 
 ### set-up-agents
