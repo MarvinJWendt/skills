@@ -1,25 +1,32 @@
 <div align="center">
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
   <img src="assets/banner-light.svg" alt="skills: the agent skills I actually use, every day" width="100%">
 </picture>
-
-<p>
-  <a href="skills"><img src="https://img.shields.io/github/directory-file-count/MarvinJWendt/skills/skills?type=dir&label=skills&style=flat-square&labelColor=30363d&color=d97757" alt="Skill count"></a>
-  <a href="https://github.com/MarvinJWendt/skills/commits/main"><img src="https://img.shields.io/github/last-commit/MarvinJWendt/skills?style=flat-square&label=updated&labelColor=30363d&color=d97757" alt="Last commit"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/MarvinJWendt/skills?style=flat-square&labelColor=30363d&color=d97757" alt="License"></a>
 </p>
 
+<br>
+
 <p>
-  <a href="#install"><b>Install</b></a>
-  &nbsp;·&nbsp;
-  <a href="#skills"><b>Skills</b></a>
-  &nbsp;·&nbsp;
-  <a href="#license"><b>License</b></a>
+<a href="#install"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-install-dark.svg">
+  <img src="assets/btn-install-light.svg" alt="Install" height="40">
+</picture></a>&nbsp;
+<a href="#skills"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-skills-dark.svg">
+  <img src="assets/btn-skills-light.svg" alt="Browse skills" height="40">
+</picture></a>&nbsp;
+<a href="https://agentskills.io"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-spec-dark.svg">
+  <img src="assets/btn-spec-light.svg" alt="Agent Skills spec" height="40">
+</picture></a>
 </p>
 
-<sub>Works with <b>Claude Code</b>, <b>Codex</b>, <b>Cursor</b>, <b>Gemini CLI</b>, <b>OpenCode</b> and any agent that reads <code>SKILL.md</code></sub>
+<p><sub>WORKS WITH</sub></p>
+
+<img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-161b22?style=for-the-badge&logo=claude&logoColor=e8a87c"> <img alt="Codex" src="https://img.shields.io/badge/Codex-161b22?style=for-the-badge"> <img alt="Cursor" src="https://img.shields.io/badge/Cursor-161b22?style=for-the-badge&logo=cursor&logoColor=e8a87c"> <img alt="Gemini CLI" src="https://img.shields.io/badge/Gemini%20CLI-161b22?style=for-the-badge&logo=googlegemini&logoColor=e8a87c"> <img alt="OpenCode" src="https://img.shields.io/badge/OpenCode-161b22?style=for-the-badge">
 
 </div>
 
