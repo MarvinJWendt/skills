@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="skills: SKILL.md files for coding agents" width="100%">
+  <img src="assets/banner-light.svg" alt="skills: the agent skills I actually use, every day" width="100%">
 </picture>
 
 <p>

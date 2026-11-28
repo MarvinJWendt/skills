@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="skills">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="skills">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f1ec"/></linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.42" r="0.5"><stop offset="0" stop-color="#d97757" stop-opacity="0.14"/><stop offset="1" stop-color="#d97757" stop-opacity="0"/></radialGradient>
     <radialGradient id="fade" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-    <mask id="m"><rect width="1280" height="360" fill="url(#fade)"/></mask>
+    <mask id="m"><rect width="1280" height="440" fill="url(#fade)"/></mask>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c15f3c"/><stop offset="1" stop-color="#e8a87c"/></linearGradient>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#1f2328" stroke-opacity="0.06"/></pattern>
   </defs>
-  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="1280" height="360" rx="24" fill="url(#grid)" mask="url(#m)"/>
-  <ellipse cx="640" cy="150" rx="520" ry="200" fill="url(#glow)"/>
-  <rect x="0.5" y="0.5" width="1279" height="359" rx="24" fill="none" stroke="#1f2328" stroke-opacity="0.1"/>
+  <rect width="1280" height="440" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="440" rx="24" fill="url(#grid)" mask="url(#m)"/>
+  <ellipse cx="640" cy="176" rx="560" ry="240" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="1279" height="439" rx="24" fill="none" stroke="#1f2328" stroke-opacity="0.1"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="middle">
-    <text x="640" y="162" font-size="104" font-weight="700" fill="#1f2328" letter-spacing="-2">skills<tspan fill="url(#accent)">/</tspan></text>
-    <text x="640" y="214" font-size="24" fill="#59636e" letter-spacing="1">SKILL.md files for coding agents</text>
-    <rect x="390" y="248" width="500" height="50" rx="25" fill="#ffffff" fill-opacity="0.7" stroke="#1f2328" stroke-opacity="0.14"/>
-    <text x="640" y="280" font-size="20" fill="#59636e"><tspan fill="#c15f3c">$</tspan> npx skills add <tspan fill="#1f2328">marvinjwendt/skills</tspan></text>
+    <text x="640" y="186" font-size="112" font-weight="700" fill="#1f2328" letter-spacing="-2">skills<tspan fill="url(#accent)">/</tspan></text>
+    <text x="640" y="242" font-size="26" fill="#59636e" letter-spacing="1">the agent skills I actually use, every day</text>
+    <rect x="380" y="284" width="520" height="54" rx="27" fill="#ffffff" fill-opacity="0.7" stroke="#1f2328" stroke-opacity="0.14"/>
+    <text x="640" y="318" font-size="21" fill="#59636e"><tspan fill="#c15f3c">$</tspan> npx skills add <tspan fill="#1f2328">marvinjwendt/skills</tspan></text>
   </g>
 </svg>
