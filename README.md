@@ -66,10 +66,11 @@ npx skills add marvinjwendt/skills -s unslop -g
 Each skill is one folder under [`skills/`](skills). Below the table, every skill has a command that installs it for every project, together with the skills it requires.
 
 <!-- skills:start -->
-| 19 skills | What it does |
+| 20 skills | What it does |
 | --- | --- |
 | [commit](#commit) | Commit the current changes with a message written in the repo's own style. |
 | [fancy‑readme](#fancy-readme) | Design a polished, professional GitHub README, including its hero, dark and light SVG banners, buttons, badges, and social preview image, by showing rendered variants in chat before anything is committed. |
+| [ff](#ff) | Full and finish in one command. |
 | [finish](#finish) | Carry the work to the end while the user is AFK: decide every open question yourself, verify, and leave a report with a decision log. |
 | [full](#full) | Implement a task completely and correctly without check-ins, to the repo's quality bar and the language's best practice, then push. |
 | [grill‑me](#grill-me) | Grill the user relentlessly about a plan, decision, or idea until both sides share one understanding of it. |
@@ -106,6 +107,16 @@ Requires [unslop](#unslop) and [technical-writing](#technical-writing).
 npx skills add marvinjwendt/skills -s fancy-readme unslop technical-writing -g
 ```
 
+### [ff](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/ff/SKILL.md)
+
+Full and finish in one command. The task done to the full quality bar while the user is away.
+
+Requires [full](#full) and [finish](#finish), and through them [push](#push), [commit](#commit), and [unslop](#unslop).
+
+```sh
+npx skills add marvinjwendt/skills -s ff full finish push commit unslop -g
+```
+
 ### [finish](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/finish/SKILL.md)
 
 Carry the work to the end while the user is AFK: decide every open question yourself, verify, and leave a report with a decision log. Use on /finish, when the user says they are away or asleep and expects the work done on return, and when another skill hands off unattended work.
@@ -118,7 +129,7 @@ npx skills add marvinjwendt/skills -s finish commit unslop -g
 
 ### [full](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/full/SKILL.md)
 
-Implement a task completely and correctly without check-ins, to the repo's quality bar and the language's best practice, then push.
+Implement a task completely and correctly without check-ins, to the repo's quality bar and the language's best practice, then push. Use on /full and when another skill hands off work that must be done in full.
 
 Requires [push](#push), and through it [commit](#commit).
 

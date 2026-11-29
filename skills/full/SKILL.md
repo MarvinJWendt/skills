@@ -1,7 +1,6 @@
 ---
 name: full
-description: Implement a task completely and correctly without check-ins, to the repo's quality bar and the language's best practice, then push.
-disable-model-invocation: true
+description: "Implement a task completely and correctly without check-ins, to the repo's quality bar and the language's best practice, then push. Use on /full and when another skill hands off work that must be done in full."
 metadata:
   requires: push
 ---
