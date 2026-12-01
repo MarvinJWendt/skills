@@ -24,7 +24,7 @@ The work is done when all of these hold:
 - Every part of the task is implemented for real, including the edge cases, the error paths, and the callers, docs and config the change reaches.
 - Tests cover the behavior that changed, where the repo has tests.
 - The repo's own checks pass: its test, lint, typecheck and build tasks.
-- The full diff has been reviewed as a stranger would review it, with the `code-review` skill where it is available, and every confirmed finding is fixed.
+- A smoke test shows the change working once the way a user would hit it, and a quick skim of your own diff turned up no leftovers: debug output, stray files, a missed caller.
 
 ## Push
 
