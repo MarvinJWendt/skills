@@ -1,18 +1,18 @@
 ---
-name: send-fix
+name: fix-upstream
 description: "Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. Use when the user wants to contribute a fix to a third-party library, CLI, framework, or tool, asks to send a patch or PR upstream, wants a bug they found fixed at the source rather than worked around, or asks to address review comments on such a PR."
 metadata:
   requires: commit report-issue technical-writing
 ---
 
-# Send a fix upstream
+# Fix it upstream
 
 The deliverable is a finished pull request a maintainer can merge without asking for changes, and a host that looks as if the work never happened. Two places hold everything:
 
 - **The workspace:** a fresh temporary directory outside every other repository. It holds the clone. You edit and run git here, on the host, with the host's credentials.
 - **The sandbox:** one Docker container that executes everything from upstream: dependency installs, builds, tests, linters, formatters, code generation. Toolchains, caches, and install scripts stay inside it, and no credential enters it.
 
-Name both after a short **slug** for the fix (`fix-csv-newline`), and label every Docker object you create with `send-fix=<slug>`. The label is how the cleanup finds them.
+Name both after a short **slug** for the fix (`fix-csv-newline`), and label every Docker object you create with `fix-upstream=<slug>`. The label is how the cleanup finds them.
 
 Two entry points lead here. A new fix starts at step 1. A request to address review comments on an open PR follows [Addressing a review](#addressing-a-review).
 
@@ -60,16 +60,16 @@ Pick the image the project itself develops in, in this order:
 Note the output of `docker image ls -q` first, so the cleanup knows which images you added. Then start one long-lived container with the workspace bind-mounted and run everything through `docker exec`:
 
 ```sh
-docker run -d --name send-fix-<slug> --label send-fix=<slug> \
+docker run -d --name fix-upstream-<slug> --label fix-upstream=<slug> \
   --user "$(id -u):$(id -g)" -e HOME=/tmp/home \
   -v "<workspace>":/src -w /src <image> sleep infinity
-docker exec send-fix-<slug> <command>
+docker exec fix-upstream-<slug> <command>
 ```
 
 - `--user` with the host's ids keeps every file written into the bind mount owned by the user, so the workspace deletes cleanly later. Use `docker exec -u 0` only for system packages inside the container.
 - Caches live in the container's own filesystem under `HOME` and disappear with it.
-- Services the tests need (a database, a queue) come from the project's compose file, started with `-p send-fix-<slug>` so the cleanup can tear them down.
-- When you build an image, pass `--label send-fix=<slug>`.
+- Services the tests need (a database, a queue) come from the project's compose file, started with `-p fix-upstream-<slug>` so the cleanup can tear them down.
+- When you build an image, pass `--label fix-upstream=<slug>`.
 
 Upstream install scripts can register git hooks in the bind-mounted `.git` (husky, lefthook, pre-commit). Those would run upstream code on the host at your next commit, so commit with `git -c core.hooksPath=/dev/null` and run the checks the hooks stand for inside the sandbox.
 
@@ -107,11 +107,11 @@ gh pr create --repo <owner>/<repo> --base <target> --head <user>:<branch> \
 
 The fork and its branch stay, because the PR lives on them. Everything else goes:
 
-- `docker rm -f` every container and `docker compose -p send-fix-<slug> down -v` for the services.
-- `docker volume rm` and `docker image rm` everything labeled `send-fix=<slug>`, plus every image missing from the list you noted in step 3.
+- `docker rm -f` every container and `docker compose -p fix-upstream-<slug> down -v` for the services.
+- `docker volume rm` and `docker image rm` everything labeled `fix-upstream=<slug>`, plus every image missing from the list you noted in step 3.
 - Delete the workspace, including the body file, and the repro directory `report-issue` handed over.
 
-The step is done when `docker ps -a`, `docker volume ls`, and `docker image ls`, each filtered by `label=send-fix=<slug>`, return nothing, the image list matches the one from step 3, and the workspace no longer exists.
+The step is done when `docker ps -a`, `docker volume ls`, and `docker image ls`, each filtered by `label=fix-upstream=<slug>`, return nothing, the image list matches the one from step 3, and the workspace no longer exists.
 
 ## 8. Report
 

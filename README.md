@@ -72,6 +72,7 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 | [fancy‑readme](#fancy-readme) | Design a polished, professional GitHub README, including its hero, dark and light SVG banners, buttons, badges, and social preview image, by showing rendered variants in chat before anything is committed. |
 | [ff](#ff) | Full and finish in one command. |
 | [finish](#finish) | Carry the work to the end while the user is AFK: decide every open question yourself, verify, and leave a report with a decision log. |
+| [fix‑upstream](#fix-upstream) | Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. |
 | [full](#full) | Implement a task completely and correctly without check-ins, to the repo's quality bar and the language's best practice, then push. |
 | [grill‑me](#grill-me) | Grill the user relentlessly about a plan, decision, or idea until both sides share one understanding of it. |
 | [handoff](#handoff) | Write a handoff document that summarises the current conversation, so a fresh agent can continue the work. |
@@ -80,7 +81,6 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 | [push](#push) | Push the current branch to its remote, committing first when the working tree is dirty. |
 | [quick‑html](#quick-html) | Build a single self-contained HTML file with Tailwind and CDN imports, no build step. |
 | [report‑issue](#report-issue) | Report a bug in an external dependency (a library, CLI, framework, or tool someone else maintains) to its issue tracker: reproduce it on the latest release, follow the project's issue template and contributing rules, redact private data, and hand the user a link that opens the issue pre-filled. |
-| [send‑fix](#send-fix) | Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. |
 | [set‑up‑agents](#set-up-agents) | Set up a repository's whole agent configuration in one go, instructions and skills. |
 | [set‑up‑agents‑md](#set-up-agents-md) | Make `AGENTS.md` the single source of truth for a repository's agent instructions and symlink every agent's own instruction file to it. |
 | [set‑up‑skills](#set-up-skills) | Wire a repository's skills so `.agents/skills/` is the single source of truth and every agent reads it through a symlink. |
@@ -126,6 +126,16 @@ Requires [commit](#commit) and [unslop](#unslop).
 
 ```sh
 npx skills add marvinjwendt/skills -s finish commit unslop -g
+```
+
+### [fix-upstream](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/fix-upstream/SKILL.md)
+
+Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. Use when the user wants to contribute a fix to a third-party library, CLI, framework, or tool, asks to send a patch or PR upstream, wants a bug they found fixed at the source rather than worked around, or asks to address review comments on such a PR.
+
+Requires [commit](#commit), [report-issue](#report-issue), and [technical-writing](#technical-writing), and through them [unslop](#unslop).
+
+```sh
+npx skills add marvinjwendt/skills -s fix-upstream commit report-issue technical-writing unslop -g
 ```
 
 ### [full](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/full/SKILL.md)
@@ -196,20 +206,10 @@ npx skills add marvinjwendt/skills -s quick-html unslop technical-writing -g
 
 Report a bug in an external dependency (a library, CLI, framework, or tool someone else maintains) to its issue tracker: reproduce it on the latest release, follow the project's issue template and contributing rules, redact private data, and hand the user a link that opens the issue pre-filled. Use when the user found a bug in a third-party project and wants to report it, asks to draft or file an upstream issue, or asks whether a bug is worth reporting.
 
-Requires [technical-writing](#technical-writing) and [send-fix](#send-fix), and through them [unslop](#unslop) and [commit](#commit).
+Requires [technical-writing](#technical-writing) and [fix-upstream](#fix-upstream), and through them [unslop](#unslop) and [commit](#commit).
 
 ```sh
-npx skills add marvinjwendt/skills -s report-issue technical-writing send-fix unslop commit -g
-```
-
-### [send-fix](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/send-fix/SKILL.md)
-
-Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. Use when the user wants to contribute a fix to a third-party library, CLI, framework, or tool, asks to send a patch or PR upstream, wants a bug they found fixed at the source rather than worked around, or asks to address review comments on such a PR.
-
-Requires [commit](#commit), [report-issue](#report-issue), and [technical-writing](#technical-writing), and through them [unslop](#unslop).
-
-```sh
-npx skills add marvinjwendt/skills -s send-fix commit report-issue technical-writing unslop -g
+npx skills add marvinjwendt/skills -s report-issue technical-writing fix-upstream unslop commit -g
 ```
 
 ### [set-up-agents](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/set-up-agents/SKILL.md)
