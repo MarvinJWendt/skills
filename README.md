@@ -66,9 +66,8 @@ npx skills add marvinjwendt/skills -s unslop -g
 Each skill is one folder under [`skills/`](skills). Below the table, every skill has a command that installs it for every project, together with the skills it requires.
 
 <!-- skills:start -->
-| 22 skills | What it does |
+| 21 skills | What it does |
 | --- | --- |
-| [annotate‑images](#annotate-images) | Mark up a screenshot or image with boxes, arrows, text labels and redactions. |
 | [commit](#commit) | Commit the changes this session made, by explicit path, with a message written in the repo's own style. |
 | [fancy‑readme](#fancy-readme) | Design a polished, professional GitHub README, including its hero, dark and light SVG banners, buttons, badges, and social preview image, by showing rendered variants in chat before anything is committed. |
 | [ff](#ff) | Full and finish in one command. |
@@ -90,14 +89,6 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 | [unslop](#unslop) | Cut AI tells from prose and give it a human voice. |
 | [what](#what) | Re-explain your last message, simpler and with more detail. |
 | [writing‑comments](#writing-comments) | How code comments get written: what earns one, how it reads, the sediment to keep out, and the passes it goes through. |
-
-### [annotate-images](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/annotate-images/SKILL.md)
-
-Mark up a screenshot or image with boxes, arrows, text labels and redactions. Use when an image has to point at something (a failing line, a wrong value, a button to click) before it goes into an issue, a PR, docs or a chat, and when something private in an image must be blacked out.
-
-```sh
-npx skills add marvinjwendt/skills -s annotate-images -g
-```
 
 ### [commit](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/commit/SKILL.md)
 
