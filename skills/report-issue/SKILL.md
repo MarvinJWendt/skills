@@ -37,7 +37,8 @@ Search open and closed issues for the error message and the symptom (`gh search 
 
 A report against an old version wastes the maintainers' time. Reproduce the bug on the latest release before you write anything.
 
-- Build a minimal **repro**: a scratch project in a temporary directory, outside the user's repository, that depends on nothing but the package under test and fails with as little code as possible. Strip everything the bug survives without.
+- Build a minimal **repro**: a scratch project in a fresh temporary directory, outside the user's repository, that depends on nothing but the package under test and fails with as little code as possible. Strip everything the bug survives without.
+- Run it in Docker whenever the bug can show there: an official image of the runtime, the repro bind-mounted, `docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp`, so the package, its toolchain and its caches never reach the host. Fall back to the host only when the bug depends on it (a macOS or Windows API, a GUI, a device), and then install into the scratch directory rather than globally.
 - Pin the exact version you tested. When the default branch is cheap to test (a git dependency, a nightly build), test it too and say so in the report.
 - Record what you ran and the exact output.
 
@@ -90,5 +91,7 @@ Show, in this order:
 
 1. The drafted issue as it will appear, so the user can review it without opening the link.
 2. The link.
-3. What you verified: the version you reproduced on, and where the repro project lives.
+3. What you verified: the version you reproduced on, and in which environment.
 4. What you redacted, in one line, and anything you left for the user to fill.
+
+Then leave nothing behind: delete the scratch directory, the containers, and any image you pulled only for the repro (compare against `docker image ls` from before you started). The repro survives inside the report. The one exception is a repro too large to inline: keep it until the user has published it, and tell them the path and the command that removes it.

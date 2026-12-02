@@ -66,7 +66,7 @@ npx skills add marvinjwendt/skills -s unslop -g
 Each skill is one folder under [`skills/`](skills). Below the table, every skill has a command that installs it for every project, together with the skills it requires.
 
 <!-- skills:start -->
-| 20 skills | What it does |
+| 21 skills | What it does |
 | --- | --- |
 | [commit](#commit) | Commit the current changes with a message written in the repo's own style. |
 | [fancy‑readme](#fancy-readme) | Design a polished, professional GitHub README, including its hero, dark and light SVG banners, buttons, badges, and social preview image, by showing rendered variants in chat before anything is committed. |
@@ -80,6 +80,7 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 | [push](#push) | Push the current branch to its remote, committing first when the working tree is dirty. |
 | [quick‑html](#quick-html) | Build a single self-contained HTML file with Tailwind and CDN imports, no build step. |
 | [report‑issue](#report-issue) | Report a bug in an external dependency (a library, CLI, framework, or tool someone else maintains) to its issue tracker: reproduce it on the latest release, follow the project's issue template and contributing rules, redact private data, and hand the user a link that opens the issue pre-filled. |
+| [send‑fix](#send-fix) | Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. |
 | [set‑up‑agents](#set-up-agents) | Set up a repository's whole agent configuration in one go, instructions and skills. |
 | [set‑up‑agents‑md](#set-up-agents-md) | Make `AGENTS.md` the single source of truth for a repository's agent instructions and symlink every agent's own instruction file to it. |
 | [set‑up‑skills](#set-up-skills) | Wire a repository's skills so `.agents/skills/` is the single source of truth and every agent reads it through a symlink. |
@@ -199,6 +200,16 @@ Requires [technical-writing](#technical-writing), and through it [unslop](#unslo
 
 ```sh
 npx skills add marvinjwendt/skills -s report-issue technical-writing unslop -g
+```
+
+### [send-fix](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/send-fix/SKILL.md)
+
+Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. Use when the user wants to contribute a fix to a third-party library, CLI, framework, or tool, asks to send a patch or PR upstream, or wants a bug they found fixed at the source rather than worked around.
+
+Requires [commit](#commit), [report-issue](#report-issue), and [technical-writing](#technical-writing), and through them [unslop](#unslop).
+
+```sh
+npx skills add marvinjwendt/skills -s send-fix commit report-issue technical-writing unslop -g
 ```
 
 ### [set-up-agents](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/set-up-agents/SKILL.md)
