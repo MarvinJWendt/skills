@@ -68,7 +68,7 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 <!-- skills:start -->
 | 21 skills | What it does |
 | --- | --- |
-| [commit](#commit) | Commit the current changes with a message written in the repo's own style. |
+| [commit](#commit) | Commit the changes this session made, by explicit path, with a message written in the repo's own style. |
 | [fancy‑readme](#fancy-readme) | Design a polished, professional GitHub README, including its hero, dark and light SVG banners, buttons, badges, and social preview image, by showing rendered variants in chat before anything is committed. |
 | [ff](#ff) | Full and finish in one command. |
 | [finish](#finish) | Carry the work to the end while the user is AFK: decide every open question yourself, verify, and leave a report with a decision log. |
@@ -78,7 +78,7 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 | [handoff](#handoff) | Write a handoff document that summarises the current conversation, so a fresh agent can continue the work. |
 | [investigate](#investigate) | Find out why something failed or behaves the way it does, using read-only commands only, and report the cause back in chat. |
 | [pull](#pull) | Bring the current branch up to date by merging its upstream, keeping uncommitted work and both sides of every conflict. |
-| [push](#push) | Push the current branch to its remote, committing first when the working tree is dirty. |
+| [push](#push) | Push this session's commits on the current branch to its remote, committing the session's uncommitted work first. |
 | [quick‑html](#quick-html) | Build a single self-contained HTML file with Tailwind and CDN imports, no build step. |
 | [report‑issue](#report-issue) | Report a bug in an external dependency (a library, CLI, framework, or tool someone else maintains) to its issue tracker: reproduce it on the latest release, follow the project's issue template and contributing rules, redact private data, and hand the user a link that opens the issue pre-filled. |
 | [set‑up‑agents](#set-up-agents) | Set up a repository's whole agent configuration in one go, instructions and skills. |
@@ -92,7 +92,7 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 
 ### [commit](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/commit/SKILL.md)
 
-Commit the current changes with a message written in the repo's own style. Run it on the user's explicit request or /commit, never because a task just finished.
+Commit the changes this session made, by explicit path, with a message written in the repo's own style. Run it on the user's explicit request or /commit, never because a task just finished.
 
 ```sh
 npx skills add marvinjwendt/skills -s commit -g
@@ -184,7 +184,7 @@ npx skills add marvinjwendt/skills -s pull -g
 
 ### [push](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/push/SKILL.md)
 
-Push the current branch to its remote, committing first when the working tree is dirty. Run it on the user's explicit request or /push, never because a task just finished.
+Push this session's commits on the current branch to its remote, committing the session's uncommitted work first. Run it on the user's explicit request or /push, never because a task just finished.
 
 Requires [commit](#commit).
 

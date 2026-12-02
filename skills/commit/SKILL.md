@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit the current changes with a message written in the repo's own style. Run it on the user's explicit request or /commit, never because a task just finished.
+description: Commit the changes this session made, by explicit path, with a message written in the repo's own style. Run it on the user's explicit request or /commit, never because a task just finished.
 ---
 
 Goal: one commit whose subject would pass unnoticed in the middle of `git log --oneline`. Aim for a single sentence and stop there.
@@ -12,10 +12,21 @@ git status --short
 git diff --stat
 ```
 
-Stage everything with `git add -A`, then get at the intent behind the change:
+The commit holds this session's work and nothing else. Other sessions and the user edit the same tree in parallel, so an uncommitted file is not yours by default. Decide which paths are yours:
 
-- **Cold start**, no context on these changes: read `git diff` and work out why the change was made, not only which files moved.
-- **Warm**, you made the changes this session: use what you already know. Read the diff only for files you did not touch yourself, the stat above shows which those are.
+- **Warm**, you made changes this session: your paths are the files you created, edited, deleted or renamed (both paths of a rename), plus files a command you ran generated (a lockfile, a re-recorded snapshot). Use what you already know of the intent; read the diff only for generated files.
+- **Cold start**, you changed nothing this session: take the paths the user names. When they name none, show the status and ask which ones to commit.
+
+A file you touched that also carries someone else's edits goes in whole, since a partial stage needs the interactive `git add -p`. Name that file in your report.
+
+Stage and commit by explicit path. The pathspec on `git commit` keeps anything another session already staged out of this commit:
+
+```sh
+git add -- <path>...
+git commit -m "<subject>" -- <path>...
+```
+
+Everything else in `git status` stays as it is, staged or not. Mention it in your report when it is there.
 
 One commit. Split only when the user asks for it.
 
@@ -39,9 +50,7 @@ Write like an engineer telling a colleague what changed: plain technical English
 - Describe the change itself, not the act of committing, and not the list of files.
 - No trailers, no co-authors, no tool attribution.
 
-```sh
-git commit -m "<subject>"
-```
+Commit with the paths from step 1.
 
 If a hook rejects the commit, read its output and fix the actual cause yourself, then tell the user what you fixed and wait for their go-ahead before committing again. `--no-verify` stays off unless they ask for it.
 
