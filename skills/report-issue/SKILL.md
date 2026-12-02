@@ -2,7 +2,7 @@
 name: report-issue
 description: "Report a bug in an external dependency (a library, CLI, framework, or tool someone else maintains) to its issue tracker: reproduce it on the latest release, follow the project's issue template and contributing rules, redact private data, and hand the user a link that opens the issue pre-filled. Use when the user found a bug in a third-party project and wants to report it, asks to draft or file an upstream issue, or asks whether a bug is worth reporting."
 metadata:
-  requires: technical-writing
+  requires: technical-writing send-fix
 ---
 
 # Report an issue upstream
@@ -94,4 +94,6 @@ Show, in this order:
 3. What you verified: the version you reproduced on, and in which environment.
 4. What you redacted, in one line, and anything you left for the user to fill.
 
-Then leave nothing behind: delete the scratch directory, the containers, and any image you pulled only for the repro (compare against `docker image ls` from before you started). The repro survives inside the report. The one exception is a repro too large to inline: keep it until the user has published it, and tell them the path and the command that removes it.
+Then ask the user whether to send a fix as well. When they want one, keep the repro and hand off to `send-fix` once they have submitted the issue: the repro becomes the starting point for its test, and its cleanup removes the repro too.
+
+Otherwise leave nothing behind: delete the scratch directory, the containers, and any image you pulled only for the repro (compare against `docker image ls` from before you started). The repro survives inside the report. The one exception is a repro too large to inline: keep it until the user has published it, and tell them the path and the command that removes it.

@@ -196,15 +196,15 @@ npx skills add marvinjwendt/skills -s quick-html unslop technical-writing -g
 
 Report a bug in an external dependency (a library, CLI, framework, or tool someone else maintains) to its issue tracker: reproduce it on the latest release, follow the project's issue template and contributing rules, redact private data, and hand the user a link that opens the issue pre-filled. Use when the user found a bug in a third-party project and wants to report it, asks to draft or file an upstream issue, or asks whether a bug is worth reporting.
 
-Requires [technical-writing](#technical-writing), and through it [unslop](#unslop).
+Requires [technical-writing](#technical-writing) and [send-fix](#send-fix), and through them [unslop](#unslop) and [commit](#commit).
 
 ```sh
-npx skills add marvinjwendt/skills -s report-issue technical-writing unslop -g
+npx skills add marvinjwendt/skills -s report-issue technical-writing send-fix unslop commit -g
 ```
 
 ### [send-fix](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/send-fix/SKILL.md)
 
-Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. Use when the user wants to contribute a fix to a third-party library, CLI, framework, or tool, asks to send a patch or PR upstream, or wants a bug they found fixed at the source rather than worked around.
+Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. Use when the user wants to contribute a fix to a third-party library, CLI, framework, or tool, asks to send a patch or PR upstream, wants a bug they found fixed at the source rather than worked around, or asks to address review comments on such a PR.
 
 Requires [commit](#commit), [report-issue](#report-issue), and [technical-writing](#technical-writing), and through them [unslop](#unslop).
 

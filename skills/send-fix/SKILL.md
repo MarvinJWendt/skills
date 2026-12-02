@@ -1,18 +1,28 @@
 ---
 name: send-fix
-description: "Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. Use when the user wants to contribute a fix to a third-party library, CLI, framework, or tool, asks to send a patch or PR upstream, or wants a bug they found fixed at the source rather than worked around."
+description: "Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. Use when the user wants to contribute a fix to a third-party library, CLI, framework, or tool, asks to send a patch or PR upstream, wants a bug they found fixed at the source rather than worked around, or asks to address review comments on such a PR."
 metadata:
   requires: commit report-issue technical-writing
 ---
 
 # Send a fix upstream
 
-The deliverable is a pull request a maintainer can merge without asking for changes, and a host that looks as if the work never happened. Two places hold everything:
+The deliverable is a finished pull request a maintainer can merge without asking for changes, and a host that looks as if the work never happened. Two places hold everything:
 
 - **The workspace:** a fresh temporary directory outside every other repository. It holds the clone. You edit and run git here, on the host, with the host's credentials.
 - **The sandbox:** one Docker container that executes everything from upstream: dependency installs, builds, tests, linters, formatters, code generation. Toolchains, caches, and install scripts stay inside it, and no credential enters it.
 
 Name both after a short **slug** for the fix (`fix-csv-newline`), and label every Docker object you create with `send-fix=<slug>`. The label is how the cleanup finds them.
+
+Two entry points lead here. A new fix starts at step 1. A request to address review comments on an open PR follows [Addressing a review](#addressing-a-review).
+
+## Running unattended
+
+When the user is away (under `finish`, or they said so), nobody can answer the stops below. Take the safe default and list each one in the report:
+
+- The project rejects AI-assisted contributions, or the fix is a security vulnerability: send nothing.
+- Docker is missing, or the project cannot run in it: run nothing on the host and stop.
+- Anything else that waits on the user (the issue, a CLA, the size question): finish the work through step 5, push the branch to the fork, and leave the PR unopened.
 
 ## 1. Learn how the project works
 
@@ -22,14 +32,15 @@ Read before you touch code. Each of these can change what the PR must look like,
 - The CI workflows: they are the real definition of which tool versions, checks, and commands a PR must pass.
 - The last 20 merged PRs and `git log` on the default branch: title and commit format, how big a PR usually is, whether tests and changelog entries come with fixes, how maintainers phrase review requests.
 
-Extract the **house rules** and keep them as a checklist for step 6. Typical ones: open an issue first for anything non-trivial, the target branch, branch naming, a commit or PR title convention (Conventional Commits, a `pkg:` prefix), DCO sign-off, a CLA, a changeset or changelog entry, a policy on AI-assisted contributions, and the commands that must pass locally.
+Extract the **house rules** and keep them as a checklist for step 6. Typical ones: the target branch, branch naming, a commit or PR title convention (Conventional Commits, a `pkg:` prefix), DCO sign-off, a CLA, a changeset or changelog entry, a policy on AI-assisted contributions, and the commands that must pass locally.
 
-Stop and tell the user before going further when:
+Then settle these before going further:
 
-- The project rejects AI-assisted contributions, or its policy needs something only the user can give (a disclosure in their own words, a signed CLA).
-- It wants an issue before a PR and none exists: hand off to `report-issue`, then continue once the user has filed it.
-- An open PR or a recent commit already fixes it (`gh pr list --repo <owner>/<repo> --search "<symptom>" --state all`).
-- The fix is a security vulnerability: `SECURITY.md` names the private channel, and a public PR is the wrong place.
+- **The issue.** Every PR links the issue it fixes. When none exists, hand off to `report-issue` and wait until the user has filed it. When `report-issue` handed off to you, its repro is the starting point for the test in step 4.
+- **The size.** A fix that adds or changes public API, changes a default, or changes behavior users rely on needs the maintainers' agreement on the approach before code. Make sure the issue proposes the approach, then ask the user whether to continue now or wait for the maintainers' answer.
+- **Already fixed.** An open PR or a recent commit covers it (`gh pr list --repo <owner>/<repo> --search "<symptom>" --state all`): give the user the link and stop.
+- **Policy.** The project rejects AI-assisted contributions, or needs something only the user can give (a disclosure in their own words, a signed CLA): tell the user and stop.
+- **Security.** The fix closes a vulnerability: `SECURITY.md` names the private channel, and a public PR is the wrong place. Tell the user and stop.
 
 ## 2. Fork and clone
 
@@ -85,14 +96,12 @@ The step is done when every check is green and `git diff` against the target bra
 
 Write the description with `technical-writing`, inside the project's PR template: keep its headings, fill every section, and tick only the checkboxes that are true. It answers what was broken, why, how the fix works, and how it was tested, and links the issue with the closing keyword the project uses (`Fixes #123`). Redact it the way `report-issue` step 5 does: nothing in it identifies the user's machine, employer, or private code.
 
-Walk the house-rules checklist from step 1 line by line, then open the PR against upstream:
+Walk the house-rules checklist from step 1 line by line, then open the PR against upstream, ready for review:
 
 ```sh
 gh pr create --repo <owner>/<repo> --base <target> --head <user>:<branch> \
   --title "<title>" --body-file <file>
 ```
-
-Open it as a draft only when the project's convention for unfinished work says so.
 
 ## 7. Leave a clean host
 
@@ -100,10 +109,21 @@ The fork and its branch stay, because the PR lives on them. Everything else goes
 
 - `docker rm -f` every container and `docker compose -p send-fix-<slug> down -v` for the services.
 - `docker volume rm` and `docker image rm` everything labeled `send-fix=<slug>`, plus every image missing from the list you noted in step 3.
-- Delete the workspace, including the body file.
+- Delete the workspace, including the body file, and the repro directory `report-issue` handed over.
 
 The step is done when `docker ps -a`, `docker volume ls`, and `docker image ls`, each filtered by `label=send-fix=<slug>`, return nothing, the image list matches the one from step 3, and the workspace no longer exists.
 
 ## 8. Report
 
 Give the user the PR link, the house rules you followed that were not obvious, the CI state of the PR (first-time contributors often wait for a maintainer to approve the run), and anything that waits on them: a CLA to sign, a disclosure to write, review comments to answer.
+
+## Addressing a review
+
+The PR is open and a maintainer asked for changes. Rebuild instead of keeping a workspace around between rounds:
+
+1. Read the PR, every review thread, and the house rules again (`gh pr view <url> --comments`, `gh api repos/<owner>/<repo>/pulls/<n>/comments`).
+2. Clone the fork's PR branch into a fresh workspace, add upstream as a remote, and build the sandbox as in step 3.
+3. Sort each thread into a change you make or a disagreement. A disagreement (the request would break something, or contradicts another reviewer) goes to the user with your reasoning, and you wait for their call before answering it.
+4. Make the changes as in step 4 and commit as in step 5. Add commits on top unless the house rules ask for a rewritten history, and push to the fork.
+5. Reply to every thread you addressed, briefly, naming the commit that handles it. Leave resolving threads to the reviewer.
+6. Clean up as in step 7 and report as in step 8.
