@@ -66,9 +66,10 @@ npx skills add marvinjwendt/skills -s unslop -g
 Each skill is one folder under [`skills/`](skills). Below the table, every skill has a command that installs it for every project, together with the skills it requires.
 
 <!-- skills:start -->
-| 21 skills | What it does |
+| 22 skills | What it does |
 | --- | --- |
 | [commit](#commit) | Commit the changes this session made, by explicit path, with a message written in the repo's own style. |
+| [discuss](#discuss) | Talk an idea through with the user before building anything, and hold every change until the user explicitly says to start. |
 | [fancy‑readme](#fancy-readme) | Design a polished, professional GitHub README, including its hero, dark and light SVG banners, buttons, badges, and social preview image, by showing rendered variants in chat before anything is committed. |
 | [ff](#ff) | Full and finish in one command. |
 | [finish](#finish) | Carry the work to the end while the user is AFK: decide every open question yourself, verify, and leave a report with a decision log. |
@@ -96,6 +97,14 @@ Commit the changes this session made, by explicit path, with a message written i
 
 ```sh
 npx skills add marvinjwendt/skills -s commit -g
+```
+
+### [discuss](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/discuss/SKILL.md)
+
+Talk an idea through with the user before building anything, and hold every change until the user explicitly says to start. Use on /discuss and when the user wants to discuss or think through an idea before it gets implemented.
+
+```sh
+npx skills add marvinjwendt/skills -s discuss -g
 ```
 
 ### [fancy-readme](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/fancy-readme/SKILL.md)
