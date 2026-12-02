@@ -18,7 +18,7 @@ Two entry points lead here. A new fix starts at step 1. A request to address rev
 
 ## Running unattended
 
-When the user is away (under `finish`, or they said so), nobody can answer the stops below. Take the safe default and list each one in the report:
+When the user is away and nobody can answer the stops below, take the safe default and list each one in the report:
 
 - The project rejects AI-assisted contributions, or the fix is a security vulnerability: send nothing.
 - Docker is missing, or the project cannot run in it: run nothing on the host and stop.
