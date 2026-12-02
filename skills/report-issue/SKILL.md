@@ -54,6 +54,7 @@ Load `technical-writing` and write the issue as a passage under it. A good repor
 - **Actual output:** the error, the stack trace, or the wrong value, trimmed to the part that matters, in a code block.
 - **Environment:** package version, runtime version, OS and architecture, and anything else the template asks for.
 - **Cause, when you found it:** a link to the line at a commit SHA and one sentence on why it fails. Leave out guesses.
+- **Screenshots, when the bug is visible:** a broken layout, a wrong render, a glitch in a UI or terminal that text cannot show. Take them from the repro, upload them, and embed them as Markdown images.
 
 The tone is one engineer to another: plain, factual, and polite without ceremony.
 
@@ -69,7 +70,7 @@ The report goes public, and a stack trace from the user's machine carries their 
 | Tokens, keys, passwords, cookies, connection strings | `<redacted>` |
 | Private package names, internal repositories, proprietary code | generic names, or code rewritten in the repro |
 
-The step is done when you have scanned every line of the draft, code blocks and logs included, and nothing in it identifies the user, their employer, or their systems. When a fact matters to the bug and cannot be redacted, ask the user before you keep it.
+The step is done when you have scanned every line of the draft, code blocks and logs included, and looked at every screenshot, and nothing in it identifies the user, their employer, or their systems. When a fact matters to the bug and cannot be redacted, ask the user before you keep it.
 
 ## 6. Build the link
 

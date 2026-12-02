@@ -94,7 +94,7 @@ The step is done when every check is green and `git diff` against the target bra
 
 ## 6. Open the PR
 
-Write the description with `technical-writing`, inside the project's PR template: keep its headings, fill every section, and tick only the checkboxes that are true. It answers what was broken, why, how the fix works, and how it was tested, and links the issue with the closing keyword the project uses (`Fixes #123`). Redact it the way `report-issue` step 5 does: nothing in it identifies the user's machine, employer, or private code.
+Write the description with `technical-writing`, inside the project's PR template: keep its headings, fill every section, and tick only the checkboxes that are true. It answers what was broken, why, how the fix works, and how it was tested, and links the issue with the closing keyword the project uses (`Fixes #123`). When the fix changes anything visible, UI work above all, add before and after screenshots taken in the sandbox, uploaded and embedded as Markdown images. Redact it the way `report-issue` step 5 does, screenshots included: nothing in it identifies the user's machine, employer, or private code.
 
 Walk the house-rules checklist from step 1 line by line, then open the PR against upstream, ready for review:
 
