@@ -3,7 +3,7 @@ name: investigate
 description: Find out why something failed or behaves the way it does, using read-only commands only, and report the cause back in chat.
 disable-model-invocation: true
 metadata:
-  requires: unslop
+  requires: technical-writing
 ---
 
 # Investigate
@@ -16,7 +16,7 @@ Dig until you have the actual cause. "The build failed" is the symptom, "the loc
 
 ## The report
 
-Run the `unslop` skill over it. Short and concrete, with enough detail that the user can act on it without a follow-up question.
+Run the `technical-writing` skill over it. Short and concrete, with enough detail that the user can act on it without a follow-up question.
 
 - Lead with the cause, one or two sentences.
 - Then the chain that proves it, carrying its evidence: file paths with line numbers, log lines, commit SHAs, command output. Quote the parts that make the point.

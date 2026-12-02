@@ -45,7 +45,7 @@ npx skills add marvinjwendt/skills
 Or install one skill for every project:
 
 ```sh
-npx skills add marvinjwendt/skills -s unslop -g
+npx skills add marvinjwendt/skills -s commit -g
 ```
 
 <details>
@@ -57,7 +57,7 @@ npx skills add marvinjwendt/skills -s unslop -g
 | `npx skills add marvinjwendt/skills --list` | Lists the skills, installs nothing |
 | `npx skills add marvinjwendt/skills -s commit push` | Installs a few into the current project |
 | `npx skills add marvinjwendt/skills -s '*' -g -y` | Installs all of them globally, no prompts |
-| `npx skills use marvinjwendt/skills@unslop` | Prints a prompt that uses one skill once, without installing it |
+| `npx skills use marvinjwendt/skills@commit` | Prints a prompt that uses one skill once, without installing it |
 
 </details>
 
@@ -66,7 +66,7 @@ npx skills add marvinjwendt/skills -s unslop -g
 Each skill is one folder under [`skills/`](skills). Below the table, every skill has a command that installs it for every project, together with the skills it requires.
 
 <!-- skills:start -->
-| 22 skills | What it does |
+| 21 skills | What it does |
 | --- | --- |
 | [commit](#commit) | Commit the changes this session made, by explicit path, with a message written in the repo's own style. |
 | [discuss](#discuss) | Talk an idea through with the user before building anything, and hold every change until the user explicitly says to start. |
@@ -87,7 +87,6 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 | [set‑up‑skills](#set-up-skills) | Wire a repository's skills so `.agents/skills/` is the single source of truth and every agent reads it through a symlink. |
 | [shutdown](#shutdown) | Shut the computer down once every other task in the session is finished. |
 | [technical‑writing](#technical-writing) | Layered technical-writing standard: text size and scope, Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. |
-| [unslop](#unslop) | Cut AI tells from prose and give it a human voice. |
 | [what](#what) | Re-explain your last message, simpler and with more detail. |
 | [writing‑comments](#writing-comments) | How code comments get written: what earns one, how it reads, the sediment to keep out, and the passes it goes through. |
 
@@ -111,40 +110,40 @@ npx skills add marvinjwendt/skills -s discuss -g
 
 Design a polished, professional GitHub README, including its hero, dark and light SVG banners, buttons, badges, and social preview image, by showing rendered variants in chat before anything is committed. Use when asked to make a README prettier, more professional or nicer looking, to add or redo a banner, hero, logo header or badges, or to make a social preview image.
 
-Requires [unslop](#unslop) and [technical-writing](#technical-writing).
+Requires [humanizer](https://github.com/blader/humanizer) and [technical-writing](#technical-writing).
 
 ```sh
-npx skills add marvinjwendt/skills -s fancy-readme unslop technical-writing -g
+npx skills add marvinjwendt/skills -s fancy-readme technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [ff](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/ff/SKILL.md)
 
 Full and finish in one command. The task done to the full quality bar while the user is away.
 
-Requires [full](#full) and [finish](#finish), and through them [push](#push), [commit](#commit), and [unslop](#unslop).
+Requires [full](#full) and [finish](#finish), and through them [push](#push), [commit](#commit), [technical-writing](#technical-writing), and [humanizer](https://github.com/blader/humanizer).
 
 ```sh
-npx skills add marvinjwendt/skills -s ff full finish push commit unslop -g
+npx skills add marvinjwendt/skills -s ff full finish push commit technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [finish](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/finish/SKILL.md)
 
 Carry the work to the end while the user is AFK: decide every open question yourself, verify, and leave a report with a decision log. Use on /finish, when the user says they are away or asleep and expects the work done on return, and when another skill hands off unattended work.
 
-Requires [commit](#commit) and [unslop](#unslop).
+Requires [commit](#commit) and [technical-writing](#technical-writing), and through them [humanizer](https://github.com/blader/humanizer).
 
 ```sh
-npx skills add marvinjwendt/skills -s finish commit unslop -g
+npx skills add marvinjwendt/skills -s finish commit technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [fix-upstream](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/fix-upstream/SKILL.md)
 
 Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. Use when the user wants to contribute a fix to a third-party library, CLI, framework, or tool, asks to send a patch or PR upstream, wants a bug they found fixed at the source rather than worked around, or asks to address review comments on such a PR.
 
-Requires [commit](#commit), [report-issue](#report-issue), and [technical-writing](#technical-writing), and through them [unslop](#unslop).
+Requires [commit](#commit), [report-issue](#report-issue), and [technical-writing](#technical-writing), and through them [humanizer](https://github.com/blader/humanizer).
 
 ```sh
-npx skills add marvinjwendt/skills -s fix-upstream commit report-issue technical-writing unslop -g
+npx skills add marvinjwendt/skills -s fix-upstream commit report-issue technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [full](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/full/SKILL.md)
@@ -177,10 +176,10 @@ npx skills add marvinjwendt/skills -s handoff -g
 
 Find out why something failed or behaves the way it does, using read-only commands only, and report the cause back in chat.
 
-Requires [unslop](#unslop).
+Requires [technical-writing](#technical-writing), and through it [humanizer](https://github.com/blader/humanizer).
 
 ```sh
-npx skills add marvinjwendt/skills -s investigate unslop -g
+npx skills add marvinjwendt/skills -s investigate technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [pull](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/pull/SKILL.md)
@@ -205,38 +204,40 @@ npx skills add marvinjwendt/skills -s push commit -g
 
 Build a single self-contained HTML file with Tailwind and CDN imports, no build step. Reports, local experiment frontends, and debug UIs served by a backend.
 
-Requires [unslop](#unslop) and [technical-writing](#technical-writing).
+Requires [humanizer](https://github.com/blader/humanizer) and [technical-writing](#technical-writing).
 
 ```sh
-npx skills add marvinjwendt/skills -s quick-html unslop technical-writing -g
+npx skills add marvinjwendt/skills -s quick-html technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [report-issue](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/report-issue/SKILL.md)
 
 Report a bug in an external dependency (a library, CLI, framework, or tool someone else maintains) to its issue tracker: reproduce it on the latest release, follow the project's issue template and contributing rules, redact private data, and hand the user a link that opens the issue pre-filled. Use when the user found a bug in a third-party project and wants to report it, asks to draft or file an upstream issue, or asks whether a bug is worth reporting.
 
-Requires [technical-writing](#technical-writing) and [fix-upstream](#fix-upstream), and through them [unslop](#unslop) and [commit](#commit).
+Requires [technical-writing](#technical-writing) and [fix-upstream](#fix-upstream), and through them [humanizer](https://github.com/blader/humanizer) and [commit](#commit).
 
 ```sh
-npx skills add marvinjwendt/skills -s report-issue technical-writing fix-upstream unslop commit -g
+npx skills add marvinjwendt/skills -s report-issue technical-writing fix-upstream commit -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [set-up-agents](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/set-up-agents/SKILL.md)
 
 Set up a repository's whole agent configuration in one go, instructions and skills. Use when asked to set up agents in a repo, to bootstrap a fresh project for agent work, or when it is unclear which parts of the setup a repo is missing.
 
-Requires [set-up-agents-md](#set-up-agents-md) and [set-up-skills](#set-up-skills).
+Requires [set-up-agents-md](#set-up-agents-md) and [set-up-skills](#set-up-skills), and through them [writing-for-agents](https://github.com/mattpocock/skills).
 
 ```sh
-npx skills add marvinjwendt/skills -s set-up-agents set-up-agents-md set-up-skills -g
+npx skills add marvinjwendt/skills -s set-up-agents set-up-agents-md set-up-skills -g && npx skills add mattpocock/skills -s writing-for-agents -g
 ```
 
 ### [set-up-agents-md](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/set-up-agents-md/SKILL.md)
 
 Make `AGENTS.md` the single source of truth for a repository's agent instructions and symlink every agent's own instruction file to it. Use when a repo has no agent instructions yet, when they live in `CLAUDE.md` as a real file, or when several instruction files have drifted apart.
 
+Requires [writing-for-agents](https://github.com/mattpocock/skills).
+
 ```sh
-npx skills add marvinjwendt/skills -s set-up-agents-md -g
+npx skills add marvinjwendt/skills -s set-up-agents-md -g && npx skills add mattpocock/skills -s writing-for-agents -g
 ```
 
 ### [set-up-skills](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/set-up-skills/SKILL.md)
@@ -251,48 +252,40 @@ npx skills add marvinjwendt/skills -s set-up-skills -g
 
 Shut the computer down once every other task in the session is finished. For long unattended sessions while the user sleeps.
 
-Requires [finish](#finish), and through it [commit](#commit) and [unslop](#unslop).
+Requires [finish](#finish), and through it [commit](#commit), [technical-writing](#technical-writing), and [humanizer](https://github.com/blader/humanizer).
 
 ```sh
-npx skills add marvinjwendt/skills -s shutdown finish commit unslop -g
+npx skills add marvinjwendt/skills -s shutdown finish commit technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [technical-writing](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/technical-writing/SKILL.md)
 
 Layered technical-writing standard: text size and scope, Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing and when writing or reviewing any technical English text: PR descriptions, docs, readmes, guides, RFCs and design docs, release notes, CLI help, error strings, doc comments.
 
-Requires [unslop](#unslop).
+Requires [humanizer](https://github.com/blader/humanizer).
 
 ```sh
-npx skills add marvinjwendt/skills -s technical-writing unslop -g
-```
-
-### [unslop](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/unslop/SKILL.md)
-
-Cut AI tells from prose and give it a human voice. Load before writing or editing prose that lands in a file (markdown, HTML, README, docs, changelog, commit body, doc comment), and on a direct /unslop call against a target, such as "/unslop your last message" or "/unslop this document".
-
-```sh
-npx skills add marvinjwendt/skills -s unslop -g
+npx skills add marvinjwendt/skills -s technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [what](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/what/SKILL.md)
 
 Re-explain your last message, simpler and with more detail. Type it again to go a level deeper.
 
-Requires [unslop](#unslop).
+Requires [technical-writing](#technical-writing), and through it [humanizer](https://github.com/blader/humanizer).
 
 ```sh
-npx skills add marvinjwendt/skills -s what unslop -g
+npx skills add marvinjwendt/skills -s what technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [writing-comments](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/writing-comments/SKILL.md)
 
 How code comments get written: what earns one, how it reads, the sediment to keep out, and the passes it goes through. Load before you write or change any comment in a source file, including doc comments (godoc, JSDoc, docstrings), file headers and TODO markers; when porting, renaming or retiring a predecessor, where comments turn into changelogs; when auditing the comments already in a file; and whenever you weigh whether something needs a comment at all.
 
-Requires [technical-writing](#technical-writing) and [unslop](#unslop).
+Requires [technical-writing](#technical-writing) and [humanizer](https://github.com/blader/humanizer).
 
 ```sh
-npx skills add marvinjwendt/skills -s writing-comments technical-writing unslop -g
+npx skills add marvinjwendt/skills -s writing-comments technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 <!-- skills:end -->
 

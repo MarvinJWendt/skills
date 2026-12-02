@@ -2,7 +2,7 @@
 name: fancy-readme
 description: Design a polished, professional GitHub README, including its hero, dark and light SVG banners, buttons, badges, and social preview image, by showing rendered variants in chat before anything is committed. Use when asked to make a README prettier, more professional or nicer looking, to add or redo a banner, hero, logo header or badges, or to make a social preview image.
 metadata:
-  requires: unslop technical-writing
+  requires: humanizer technical-writing
 ---
 
 # Fancy README
@@ -125,4 +125,4 @@ A 1200×630 PNG, dark only, made from the banner's layout scaled up, with square
 
 ## Prose
 
-Load `unslop` for every sentence in the README, the tagline included. Load `technical-writing` too when the README carries real documentation (install steps, configuration, usage).
+Run `humanizer` over every sentence in the README, the tagline included. Load `technical-writing` too when the README carries real documentation (install steps, configuration, usage); it runs the `humanizer` pass itself and wins where the two disagree.

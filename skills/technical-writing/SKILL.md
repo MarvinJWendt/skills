@@ -2,7 +2,7 @@
 name: technical-writing
 description: "Layered technical-writing standard: text size and scope, Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing and when writing or reviewing any technical English text: PR descriptions, docs, readmes, guides, RFCs and design docs, release notes, CLI help, error strings, doc comments."
 metadata:
-  requires: unslop
+  requires: humanizer
 ---
 
 # Technical writing
@@ -13,13 +13,13 @@ Five layers get you there, one question each: how big is this text, what kind of
 
 Three rules sit above the layers:
 
-- **Cut every word that does no work.** If the sentence survives without a word, the word goes. "In order to" is "to". "It is important to note that" is nothing.
+- **Cut every word that does no work.** If the sentence survives without a word, the word goes. "In order to" is "to". "It is important to note that" is nothing. An adverb propping up a weak verb means the verb is wrong: "runs quickly" is "is fast", or the measured number.
 - **Use the short, everyday word.** "Use", not "utilize". "Help", not "facilitate". "Do", not "perform". A long word has to buy its length with precision.
 - **When a rule makes a sentence worse, fix the sentence another way or leave it alone.** The rules serve the reader. A sentence that follows every rule and sounds like a machine wrote it has failed.
 
 The codebase is the word list. Write the real symbol, file, flag, or command name, not a synonym or a description of it.
 
-Don't invent jargon. Use the words a developer would say out loud: "move", "delete", "a budget that only decreases", not "evacuate", "ratchet", or "endgame". A named pattern is fine when the doc says what it means the first time. Add new offenders to `unslop`'s abstract-metaphor rule with their replacement.
+Don't invent jargon. Use the words a developer would say out loud: "move", "delete", "a budget that only decreases", not "evacuate", "ratchet", or "endgame". A named pattern is fine when the doc says what it means the first time. The abstract metaphor nouns models reach for each have a plain replacement: substrate is base, wedge in is add, vector is way, gold-plating is more than the job needs, evacuate is move out, endgame is the last phase, and ratchet, harness, scaffolding, primitive, flywheel, north star, nexus, locus, modality, paradigm, bedrock and surface (as in "API surface") give way to the real name of the thing. Add new offenders here with their replacement.
 
 ## Size the text first
 
@@ -41,6 +41,7 @@ The layers decide what a text says and how much each sentence carries. A text ca
 - One thought per sentence does not mean one length per sentence. Split the sentence that carries two thoughts. Keep the long sentence that carries one.
 - Have a view where the text allows it. An explanation or a decision doc weighs trade-offs, so say what you make of them instead of listing pros and cons. Reference stays dry.
 - Be specific over sterile. Not "schema changes can cause issues" but "a column rename fails the build".
+- Write the mechanism, not the mood. "The database stays close at hand", "SQL you can read" and "types that follow your schema" name a feeling. "`.toSQL()` returns the exact string sent to the database" names the mechanism. Ask what the sentence tells the reader to do or know, and write that. A sentence that could sit unchanged in another project's docs says nothing about this one, so cut it.
 
 ## Pick the mode first (Diátaxis)
 
@@ -104,7 +105,7 @@ Source: asd-ste100.org (Issue 9, 2025), fetched 2026-07-18. The numbered rules a
 - Keep the small words that show structure. "Ensure that the switch is off" keeps "that" because it makes the sentence parse one way. Never trade clarity for word count.
 - Repeat the article in a series when it prevents a misread: "the client and the host", not "the client and host", when they are two things.
 - Say which parts "and" or "or" joins when a sentence can group two ways. "Both...and", "either...or", and "if...then" are free disambiguators.
-- Use periods, not semicolons. Replace an em dash with a new sentence.
+- Use periods, not semicolons. Replace an em dash with a new sentence or a comma. A colon introduces a list or an example, never a second clause: "If you're coming from X: instead of A, you do B" reads better without the colon and the comparison framing.
 - Make text in parentheses a full grammatical unit or its own sentence. Never form plurals with "(s)".
 - No slashes: write "a, b, or both" instead of "a/b" or "and/or".
 - Call each thing by one name, everywhere. A doc that says "the gate", "the ratchet", and "the budget check" for one thing teaches three things. Rewording an unchanged sentence between edits costs the same way: don't churn what didn't change.
@@ -114,7 +115,8 @@ Source: Kohl, The Global English Style Guide (SAS Press). Guideline text fetched
 
 ## Voice and repo specifics
 
-- Apply the **unslop** skill to every passage, document and set this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells. A fragment is too short to carry the tells, so the sentence layers cover it alone.
+- Run a `humanizer` pass in its embedded mode over every passage, document and set this skill touches, after the draft and before the review checklist. That skill owns the catalog of AI tells: staged contrasts, one-line closers, inflated claims, stock vocabulary, formatting by rule. A fragment is too short to carry the tells, so the sentence layers cover it alone.
+- Where the two disagree, this skill wins. A dash becomes a new sentence or a comma, never a colon or parentheses. Headings carry the point. The pass rewrites sentences and paragraphs inside the Diátaxis structure, never the structure itself.
 - Product UI strings follow the product's own copy guidelines where those exist. Where they do not, they are fragments, and the fragment rules apply.
 - Indent code snippets with tabs. Write real paths and real symbols. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
 

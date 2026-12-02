@@ -2,7 +2,7 @@
 name: finish
 description: "Carry the work to the end while the user is AFK: decide every open question yourself, verify, and leave a report with a decision log. Use on /finish, when the user says they are away or asleep and expects the work done on return, and when another skill hands off unattended work."
 metadata:
-  requires: commit unslop
+  requires: commit technical-writing
 ---
 
 # Finish
@@ -46,7 +46,7 @@ After a few failed attempts, step back and ask whether the approach is wrong. Sw
 
 Before writing it, run the verification the repo calls for and wait for every background job you started (subagents, workflows, background commands) to complete.
 
-Run the `unslop` skill over the report. It is the first thing the user reads on return:
+Run the `technical-writing` skill over the report. It is the first thing the user reads on return:
 
 1. **Done**: what got finished and how you verified it.
 2. **Decisions**: a table of decision, reason, and how to reverse it. Every spend and every risky operation from the limits above is a row.

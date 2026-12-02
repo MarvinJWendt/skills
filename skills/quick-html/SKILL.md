@@ -3,7 +3,7 @@ name: quick-html
 description: Build a single self-contained HTML file with Tailwind and CDN imports, no build step. Reports, local experiment frontends, and debug UIs served by a backend.
 disable-model-invocation: true
 metadata:
-  requires: unslop technical-writing
+  requires: humanizer technical-writing
 ---
 
 # quick-html
@@ -93,7 +93,7 @@ Agents do most of the later editing, and the file is their input. Keep it legibl
 
 ## Prose on the page
 
-Load `unslop` for the text that ships in the interface: labels, empty states, error copy, tooltips, headings. Load `technical-writing` too when prose carries the page, as in a report built of findings and paragraphs.
+Run `humanizer` over the text that ships in the interface: labels, empty states, error copy, tooltips, headings. Load `technical-writing` too when prose carries the page, as in a report built of findings and paragraphs; it runs the `humanizer` pass itself and wins where the two disagree.
 
 Charts route to `dataviz`. Colour that holds up in both themes is its subject, not this one.
 

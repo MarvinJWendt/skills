@@ -2,7 +2,7 @@
 name: writing-comments
 description: "How code comments get written: what earns one, how it reads, the sediment to keep out, and the passes it goes through. Load before you write or change any comment in a source file, including doc comments (godoc, JSDoc, docstrings), file headers and TODO markers; when porting, renaming or retiring a predecessor, where comments turn into changelogs; when auditing the comments already in a file; and whenever you weigh whether something needs a comment at all."
 metadata:
-  requires: technical-writing unslop
+  requires: technical-writing humanizer
 ---
 
 # Writing comments
@@ -45,6 +45,6 @@ Migration is when sediment settles. Porting a file, renaming a tool, retiring a 
 Comments are prose that lands in a file, so they go through the same two passes as any other. Run both over the comments you touched, once, before you hand the file back.
 
 - `technical-writing` for plainness: short sentences, active voice with a named actor, the common word over the fancy one. Aim at the rules rather than enforce them. A comment is usually one sentence or a fragment, so the sentence-length limits are a ceiling you rarely reach, not a length to fill.
-- `unslop` for voice: cut the tells, so the comment reads like the person who wrote the code wrote it.
+- `humanizer` for voice, in its embedded mode: cut the tells, so the comment reads like the person who wrote the code wrote it.
 
 Then read each one as somebody who has never seen any earlier version of the file. Every comment that only makes sense beside the version you just replaced is sediment, and the fact inside it still has to be said plainly or deleted.
