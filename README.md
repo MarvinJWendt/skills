@@ -79,7 +79,7 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 | [handoff](#handoff) | Write a handoff document that summarises the current conversation, so a fresh agent can continue the work. |
 | [investigate](#investigate) | Find out why something failed or behaves the way it does, using read-only commands only, and report the cause back in chat. |
 | [pull](#pull) | Bring the current branch up to date by merging its upstream, keeping uncommitted work and both sides of every conflict. |
-| [push](#push) | Push this session's commits on the current branch to its remote, committing the session's uncommitted work first. |
+| [push](#push) | Push the current branch to its remote with this session's work committed first, or in a fresh session everything not yet pushed. |
 | [quick‑html](#quick-html) | Build a single self-contained HTML file with Tailwind and CDN imports, no build step. |
 | [report‑issue](#report-issue) | Report a bug in an external dependency (a library, CLI, framework, or tool someone else maintains) to its issue tracker: reproduce it on the latest release, follow the project's issue template and contributing rules, redact private data, and hand the user a link that opens the issue pre-filled. |
 | [set‑up‑agents](#set-up-agents) | Set up a repository's whole agent configuration in one go, instructions and skills. |
@@ -192,7 +192,7 @@ npx skills add marvinjwendt/skills -s pull -g
 
 ### [push](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/push/SKILL.md)
 
-Push this session's commits on the current branch to its remote, committing the session's uncommitted work first. Run it on the user's explicit request or /push, never because a task just finished.
+Push the current branch to its remote with this session's work committed first, or in a fresh session everything not yet pushed. Run it on the user's explicit request or /push, never because a task just finished.
 
 Requires [commit](#commit).
 
