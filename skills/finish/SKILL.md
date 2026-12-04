@@ -21,7 +21,7 @@ A standing rule of the user's to ask before acting is suspended in this mode. Ac
 
 The user's trust covers these too, with care:
 
-- **Production deploys** are part of the job. After each one, verify that production works: health checks, logs, a browser check where the repo calls for one. When it broke, roll back first, then fix.
+- **Production deploys** are part of the job when the task or the repo's pipeline includes them. Reviewing production afterwards is not, unless the user asked for it (see Verifying).
 - **Money**: free first. A few cents in total are fine, such as test prompts against a small model. Anything beyond pocket change, or any recurring cost (a new paid resource, a bigger instance, a subscription), becomes a blocker.
 - **Messages to people** (email, chat, comments on someone else's issue): only when sending them is part of the task.
 - **Force pushes, history rewrites, breaking a public API, deleting data you did not create**: only when the task has no other way through. Each one goes into the decision log.
@@ -30,7 +30,13 @@ The user's trust covers these too, with care:
 
 Follow the repo's agent instructions on committing and pushing. Where they say nothing, commit the finished work locally with the `commit` skill. Push when the user queued a push in the same prompt, for example with `/push`.
 
-When a push or a PR triggers CI, wait for the checks and fix what fails. Done means green.
+When a push or a PR triggers CI, watch the checks until they finish. When one fails, read its logs, fix the cause, push again, and repeat until every check is green. A deploy job counts as a check. Done means green.
+
+## Verifying
+
+Verify locally by default: run the tests and the build, then look at the result the way the user would. A website change gets screenshots of the affected pages from a local dev server; a CLI change gets a real run. Keep the screenshots and output for the report.
+
+Review production only when the user asked for it, for example with "do a prod review" or "check it on prod". Then, after each deploy, verify that production works: health checks, logs, a browser check of the changed pages. When it broke, roll back first, then fix.
 
 ## Scope
 
