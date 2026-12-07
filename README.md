@@ -121,10 +121,10 @@ npx skills add marvinjwendt/skills -s fancy-readme technical-writing -g && npx s
 
 Run a task in the least wall-clock time: parallel tool calls, up to three subagents, long commands in the background, and, when the task includes a push, the push before the slow verification so CI runs meanwhile. Use on /fast and when another skill hands off work to run fast, never because a task merely mentions speed.
 
-Requires [push](#push), and through it [commit](#commit).
+Requires [push](#push), [full](#full), and [finish](#finish), and through them [commit](#commit), [technical-writing](#technical-writing), and [humanizer](https://github.com/blader/humanizer).
 
 ```sh
-npx skills add marvinjwendt/skills -s fast push commit -g
+npx skills add marvinjwendt/skills -s fast push full finish commit technical-writing -g && npx skills add blader/humanizer -s humanizer -g
 ```
 
 ### [ff](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/ff/SKILL.md)

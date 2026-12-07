@@ -2,7 +2,7 @@
 name: fast
 description: "Run a task in the least wall-clock time: parallel tool calls, up to three subagents, long commands in the background, and, when the task includes a push, the push before the slow verification so CI runs meanwhile. Use on /fast and when another skill hands off work to run fast, never because a task merely mentions speed."
 metadata:
-  requires: push
+  requires: push full finish
 ---
 
 # Fast
