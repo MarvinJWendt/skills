@@ -66,11 +66,12 @@ npx skills add marvinjwendt/skills -s commit -g
 Each skill is one folder under [`skills/`](skills). Below the table, every skill has a command that installs it for every project, together with the skills it requires.
 
 <!-- skills:start -->
-| 21 skills | What it does |
+| 22 skills | What it does |
 | --- | --- |
 | [commit](#commit) | Commit the changes this session made, by explicit path, with a message written in the repo's own style. |
 | [discuss](#discuss) | Talk an idea through with the user before building anything, and hold every change until the user explicitly says to start. |
 | [fancy‑readme](#fancy-readme) | Design a polished, professional GitHub README, including its hero, dark and light SVG banners, buttons, badges, and social preview image, by showing rendered variants in chat before anything is committed. |
+| [fast](#fast) | Run a task in the least wall-clock time: parallel tool calls, up to three subagents, long commands in the background, and, when the task includes a push, the push before the slow verification so CI runs meanwhile. |
 | [ff](#ff) | Full and finish in one command. |
 | [finish](#finish) | Carry the work to the end while the user is AFK: decide every open question yourself, verify, and leave a report with a decision log. |
 | [fix‑upstream](#fix-upstream) | Fix a bug or gap in someone else's project and send it upstream as a pull request: fork, learn and follow the project's contribution conventions, develop and test inside Docker so the upstream code leaves no trace on the host, open a clean PR, then remove every local leftover. |
@@ -114,6 +115,16 @@ Requires [humanizer](https://github.com/blader/humanizer) and [technical-writing
 
 ```sh
 npx skills add marvinjwendt/skills -s fancy-readme technical-writing -g && npx skills add blader/humanizer -s humanizer -g
+```
+
+### [fast](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/fast/SKILL.md)
+
+Run a task in the least wall-clock time: parallel tool calls, up to three subagents, long commands in the background, and, when the task includes a push, the push before the slow verification so CI runs meanwhile. Use on /fast and when another skill hands off work to run fast, never because a task merely mentions speed.
+
+Requires [push](#push), and through it [commit](#commit).
+
+```sh
+npx skills add marvinjwendt/skills -s fast push commit -g
 ```
 
 ### [ff](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/ff/SKILL.md)
