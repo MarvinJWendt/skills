@@ -107,7 +107,7 @@ gh pr create --repo <owner>/<repo> --base <target> --head <user>:<branch> \
 
 The fork and its branch stay, because the PR lives on them. Everything else goes:
 
-- `docker rm -f` every container and `docker compose -p fix-upstream-<slug> down -v` for the services.
+- `docker rm -fv` every container and `docker compose -p fix-upstream-<slug> down -v` for the services. The `-v` takes the anonymous volumes along: images such as `postgres` or `docker:dind` declare a `VOLUME`, and those volumes carry no label, so the label filter below never finds them.
 - `docker volume rm` and `docker image rm` everything labeled `fix-upstream=<slug>`, plus every image missing from the list you noted in step 3.
 - Delete the workspace, including the body file, and the repro directory `report-issue` handed over.
 
