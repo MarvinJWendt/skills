@@ -39,14 +39,11 @@ Classify each bump:
 
 A version held back on purpose (an exact pin, a `resolutions`/`overrides` entry, an ignore rule in a Renovate or Dependabot config) stays only when its reason still holds. A pin with a comment or a commit message that explains it: check whether the reason still applies (the upstream fix shipped, the incompatible dependency moved on). A pin with no findable reason gets upgraded. Every pin goes into the report with its reason and what happened to it.
 
-### Libraries
+### Public repos
 
-A repo that publishes a package has consumers. Before either of these, stop and ask the user:
+A public repo (`gh repo view --json visibility`) has users who build on whatever runtime it declares. Its runtime floor stays where it is: the `go` directive, `engines`, `requires-python`, `rust-version`, and the toolchain pins that select it. Raise it only when the user explicitly asks for a runtime upgrade. A dependency version that needs a newer runtime is blocked for the same reason, so take its highest release that still supports the current floor. Some tools raise the floor on their own (`go get` rewrites the `go` directive), so check the runtime row in the diff after every step. A private repo has no such users and gets the runtime upgrade like any other dependency.
 
-- A dependency's major changes the repo's public API: a type from that dependency appears in an exported signature, is re-exported, or its behavior is documented as part of the repo's contract.
-- The upgrade raises the runtime floor for consumers: the `go` directive, `engines`, `requires-python`, `rust-version`.
-
-Internal changes need no approval.
+A public repo that publishes a package also has consumers of its API. Before a dependency major changes the repo's public API (a type from that dependency appears in an exported signature, is re-exported, or its behavior is documented as part of the repo's contract), stop and ask the user. Internal changes need no approval.
 
 ## 3. Patch and minor batch
 
@@ -56,7 +53,7 @@ Upgrade every patch and minor bump in one go and refresh the lockfile, which als
 
 Order the majors so each one lands on a working base:
 
-1. The runtime and toolchain first, since newer majors often require them.
+1. The runtime and toolchain first, since newer majors often require them (see [Public repos](#public-repos) for when the runtime stays).
 2. Foundations before what builds on them: the framework before its plugins, the compiler before its loaders.
 3. Packages that release in lockstep (`react` and `react-dom`, a monorepo's scoped family) together as one step.
 
@@ -81,7 +78,7 @@ A step is done when its tier is green against the baseline: no failure that was 
 
 ## Blocked upgrades
 
-A major is blocked when a peer dependency or plugin does not support it yet, or when the migration still fails after real effort. Then revert that step, stay on the highest version that works, and go on with the rest. Record the blocker with a link to the upstream issue or PR that tracks it. Every dependency installs cleanly with its peers satisfied: a blocked upgrade is reported, never forced through `--force`, `--legacy-peer-deps` or a patched dependency.
+A major is blocked when a peer dependency or plugin does not support it yet, when it needs a runtime the repo may not raise, or when the migration still fails after real effort. Then revert that step, stay on the highest version that works, and go on with the rest. Record the blocker with a link to the upstream issue or PR that tracks it. Every dependency installs cleanly with its peers satisfied: a blocked upgrade is reported, never forced through `--force`, `--legacy-peer-deps` or a patched dependency.
 
 ## Report
 
