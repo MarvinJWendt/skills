@@ -66,7 +66,7 @@ npx skills add marvinjwendt/skills -s commit -g
 Each skill is one folder under [`skills/`](skills). Below the table, every skill has a command that installs it for every project, together with the skills it requires.
 
 <!-- skills:start -->
-| 22 skills | What it does |
+| 23 skills | What it does |
 | --- | --- |
 | [commit](#commit) | Commit the changes this session made, by explicit path, with a message written in the repo's own style. |
 | [discuss](#discuss) | Talk an idea through with the user before building anything, and hold every change until the user explicitly says to start. |
@@ -88,6 +88,7 @@ Each skill is one folder under [`skills/`](skills). Below the table, every skill
 | [set‑up‑skills](#set-up-skills) | Wire a repository's skills so `.agents/skills/` is the single source of truth and every agent reads it through a symlink. |
 | [shutdown](#shutdown) | Shut the computer down once every other task in the session is finished. |
 | [technical‑writing](#technical-writing) | Layered technical-writing standard: text size and scope, Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. |
+| [upgrade‑deps](#upgrade-deps) | Upgrade every dependency of a project to its latest stable release, majors included: language packages, CI actions, container images, tool pins and the language runtime. |
 | [what](#what) | Re-explain your last message, simpler and with more detail. |
 | [writing‑comments](#writing-comments) | How code comments get written: what earns one, how it reads, the sediment to keep out, and the passes it goes through. |
 
@@ -277,6 +278,16 @@ Requires [humanizer](https://github.com/blader/humanizer).
 
 ```sh
 npx skills add marvinjwendt/skills -s technical-writing -g && npx skills add blader/humanizer -s humanizer -g
+```
+
+### [upgrade-deps](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/upgrade-deps/SKILL.md)
+
+Upgrade every dependency of a project to its latest stable release, majors included: language packages, CI actions, container images, tool pins and the language runtime. Reads the changelog and migration guide of every bump above a patch, migrates the code, tests in proportion to the migration, and commits each step on its own. Use when asked to upgrade, update or bump dependencies, to get a project onto latest, or to move a project to a new major of a dependency.
+
+Requires [commit](#commit).
+
+```sh
+npx skills add marvinjwendt/skills -s upgrade-deps commit -g
 ```
 
 ### [what](https://github.com/MarvinJWendt/skills/blob/HEAD/skills/what/SKILL.md)
