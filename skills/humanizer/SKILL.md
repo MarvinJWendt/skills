@@ -58,7 +58,7 @@ Leave informal writing alone unless two unrelated problems appear together or a 
 
 People scan this text for one answer and leave. Write it **plain**: the fact, in the words a developer would type into a search box. Every rule here applies to headings, captions, link texts and meta descriptions as much as to paragraphs. Skip "When the writing feels flat" below; plain is the goal.
 
-**A heading names the thing.** Use the noun the reader looks for. Keep a verb phrase for a page that lists several tasks on one thing ("Rotate a key", "Revoke a key").
+**A heading names the thing.** Use the noun the reader looks for. Keep a verb phrase for a page that lists several tasks on one thing ("Rotate a key", "Revoke a key"), and where a noun sounds forced ("Check your program"). Pair an API name with the thing it is for: "Spinners" and not "`Run`".
 
 | Slogan | Plain |
 |---|---|
@@ -75,7 +75,7 @@ People scan this text for one answer and leave. Write it **plain**: the fact, in
 >
 > After: `Run` returns the error of your function. Do not use `fmt.Println`, because it breaks the display.
 
-**Stop at the fact.** Drop the clause that tells the reader what they gain from it, what they did not have to do, or why the design is clever. Keep a reason that changes what they do.
+**Stop at the fact.** Drop the clause that tells the reader what they gain from it, what they did not have to do, or why the design is clever. Such a clause holds no fact, so it goes even when you were told to keep every fact. Keep a reason that changes what they do.
 
 > Before: All printers follow one pattern, so you learn it once. The colors are gone in a pipe, and you changed nothing for that.
 >
