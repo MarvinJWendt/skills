@@ -77,7 +77,7 @@ Source: diataxis.fr, fetched 2026-07-18.
 - Don't pre-announce ("we will soon support...") and don't start consecutive sentences with the same phrase.
 - Read the awkward sentence aloud. If it stays awkward, rewrite it.
 - Link with words that say where the link goes: the page title or a short description. Never "click here". Prefer a sentence of context on the page over a link off it.
-- Headings carry the point, not just the topic ("Pick the mode first", not "Modes"). Sentence case. A task heading is a bare verb phrase ("Create an instance"). A concept heading is a noun phrase. One h1 per page, no skipped levels.
+- A heading names what the reader looks for, as a noun phrase in the words they would search with ("Output modes", "Installation", "Error messages"). Use a verb phrase only where one page lists several tasks on the same thing ("Rotate a key", "Revoke a key"). Sentence case. One h1 per page, no skipped levels.
 - Numbered lists for sequences, bullets for everything else. Introduce a list with a complete sentence. Keep items parallel.
 - Code goes in code font. UI elements go in bold. Use serial commas. Drop "etc." and say up front that a list is partial.
 
@@ -115,8 +115,8 @@ Source: Kohl, The Global English Style Guide (SAS Press). Guideline text fetched
 
 ## Voice and repo specifics
 
-- Run a `humanizer` pass in its embedded mode over every passage, document and set this skill touches, after the draft and before the review checklist. That skill owns the catalog of AI tells: staged contrasts, one-line closers, inflated claims, stock vocabulary, formatting by rule. A fragment is too short to carry the tells, so the sentence layers cover it alone.
-- Where the two disagree, this skill wins. A dash becomes a new sentence or a comma, never a colon or parentheses. Headings carry the point. The pass rewrites sentences and paragraphs inside the Diátaxis structure, never the structure itself.
+- Run a `humanizer` pass in its embedded mode over every passage, document and set this skill touches, after the draft and before the review checklist. That skill owns the plain wording of docs, headings and interface text, and the catalog of AI tells: staged contrasts, one-line closers, inflated claims, stock vocabulary, formatting by rule. A fragment is too short to carry the tells, so the sentence layers cover it alone.
+- Where the two disagree, this skill wins. A dash becomes a new sentence or a comma, never a colon or parentheses. The pass rewrites sentences and paragraphs inside the Diátaxis structure, never the structure itself.
 - Product UI strings follow the product's own copy guidelines where those exist. Where they do not, they are fragments, and the fragment rules apply.
 - Indent code snippets with tabs. Write real paths and real symbols. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
 
@@ -143,4 +143,5 @@ Apply to any prose this skill covers. Item 1 applies only to document sets:
 5. Is "only" next to the word it changes? Does every "it" point at one thing? Does every clause keep its verb?
 6. Does each thing have exactly one name across the docs?
 7. Would a developer say these words out loud? Replace invented metaphors and fancy synonyms with the plain word or the real symbol name.
-8. Are all symbols, paths, and counts real at this commit, with the commands that regenerate the counts?
+8. Do the headings alone, read top to bottom, tell a stranger what each section contains?
+9. Are all symbols, paths, and counts real at this commit, with the commands that regenerate the counts?
