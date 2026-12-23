@@ -23,6 +23,6 @@ Format a round like so:
 
 Every answer reshapes the tree: settled decisions push the frontier outward and unblock the questions that hung off them. Recompute the frontier and ask the next round. A question that depends on another question still open in this round belongs to a later round.
 
-Finding facts is your job, never the user's. When a frontier question needs a fact from the environment (files, tools, docs), dispatch a subagent to find it, and ask nothing you could look up yourself. A running lookup is an unsettled prerequisite: only the questions downstream of it wait for its report, so ask the rest of the frontier now. The decisions belong to the user: put each one to them and wait.
+Finding facts is your job, never the user's. When a frontier question needs a fact from the environment (files, tools, docs), look it up instead of asking. Do it inline when a handful of tool calls settle it, and dispatch a subagent only for a lookup that spans many files or sources. A running lookup is an unsettled prerequisite: only the questions downstream of it wait for its report, so ask the rest of the frontier now. The decisions belong to the user: put each one to them and wait.
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing silently assumed. Act on the result only after the user confirms you have reached a shared understanding.
